@@ -29,9 +29,16 @@ function Hero() {
 
           <div className="mt-10 flex justify-center gap-5">
 
-            <button className="bg-white text-black px-8 py-3 rounded-full hover:bg-gray-200 transition">
-              Shop Collection
-            </button>
+            <button
+  onClick={() => {
+    document.getElementById("featured")?.scrollIntoView({
+      behavior: "smooth",
+    });
+  }}
+  className="bg-white text-black px-8 py-4 rounded-full font-medium hover:bg-gray-200 transition"
+>
+  Shop Collection
+</button>
 
             <button className="border border-white text-white px-8 py-3 rounded-full hover:bg-white hover:text-black transition">
               Explore

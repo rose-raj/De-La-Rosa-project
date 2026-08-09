@@ -13,8 +13,10 @@ function Home() {
     <>
       <Navbar />
       <Hero />
-      <FeaturedCollection />
-      <CustomizeSection />
+      <div id="featured">
+  <FeaturedCollection />
+</div>
+      
       <Categories />
       <WhyChooseUs />
       <Testimonials />
