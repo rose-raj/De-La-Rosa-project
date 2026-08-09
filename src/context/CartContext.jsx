@@ -1,9 +1,13 @@
 import { createContext, useContext, useState } from "react";
 
-const CartContext = createContext();
+const CartContext = createContext(null);
 
 export function CartProvider({ children }) {
   const [cartItems, setCartItems] = useState([]);
+  const [isCartOpen, setIsCartOpen] = useState(false);
+
+  const openCart = () => setIsCartOpen(true);
+  const closeCart = () => setIsCartOpen(false);
 
   const addToCart = (product) => {
     setCartItems((prevItems) => {
@@ -96,6 +100,9 @@ export function CartProvider({ children }) {
         decreaseQuantity,
         removeFromCart,
         totalItems,
+        isCartOpen,
+        openCart,
+        closeCart,
       }}
     >
       {children}
@@ -103,4 +110,14 @@ export function CartProvider({ children }) {
   );
 }
 
-export const useCart = () => useContext(CartContext);
+export function useCart() {
+  const context = useContext(CartContext);
+
+  if (!context) {
+    throw new Error(
+      "useCart must be used inside a CartProvider"
+    );
+  }
+
+  return context;
+}

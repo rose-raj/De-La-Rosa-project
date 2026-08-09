@@ -7,8 +7,12 @@ import Wishlist from "./pages/Wishlist";
 import Checkout from "./pages/Checkout";
 import Orders from "./pages/Orders";
 import Customize from "./pages/Customize";
+import CartDrawer from "./components/CartDrawer";
+import { useCart } from "./context/CartContext";
 
 function App() {
+  const { isCartOpen, closeCart } = useCart();
+
   return (
     <BrowserRouter>
       <Routes>
@@ -23,6 +27,8 @@ function App() {
           element={<ProductDetails />}
         />
       </Routes>
+
+      <CartDrawer open={isCartOpen} onClose={closeCart} />
     </BrowserRouter>
   );
 }

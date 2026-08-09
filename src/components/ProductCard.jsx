@@ -7,10 +7,15 @@ import { useWishlist } from "../context/WishlistContext";
 import QuickViewModal from "./QuickViewModal";
 
 function ProductCard({ product }) {
-  const { addToCart } = useCart();
+  const { addToCart, openCart } = useCart();
   const { toggleWishlist, isInWishlist } = useWishlist();
 
   const [quickViewOpen, setQuickViewOpen] = useState(false);
+
+  const handleAddToCart = () => {
+    addToCart(product);
+    openCart();
+  };
 
   return (
     <>
@@ -81,7 +86,7 @@ function ProductCard({ product }) {
 
           {/* Add to Cart */}
           <button
-            onClick={() => addToCart(product)}
+            onClick={handleAddToCart}
             className="mt-6 w-full bg-black text-white py-3 rounded-full flex justify-center items-center gap-2 hover:bg-gray-900 transition"
           >
             <ShoppingBag size={18} />

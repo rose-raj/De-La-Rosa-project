@@ -10,10 +10,12 @@ import {
 } from "lucide-react";
 
 import SearchModal from "./SearchModal";
+import { useCart } from "../context/CartContext";
 
 function Navbar() {
   const [mobileMenu, setMobileMenu] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
+  const { totalItems, openCart } = useCart();
 
   return (
     <>
@@ -117,13 +119,19 @@ function Navbar() {
             </Link>
 
             {/* Cart */}
-            <Link
-              to="/shop"
-              className="hover:text-gray-500 transition"
+            <button
+              onClick={openCart}
+              className="relative hover:text-gray-500 transition"
               aria-label="Cart"
             >
               <ShoppingBag size={21} />
-            </Link>
+
+              {totalItems > 0 && (
+                <span className="absolute -top-2 -right-2 bg-black text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">
+                  {totalItems}
+                </span>
+              )}
+            </button>
 
           </div>
 
@@ -210,14 +218,21 @@ function Navbar() {
                   Orders
                 </Link>
 
-                <Link
-                  to="/shop"
-                  onClick={() => setMobileMenu(false)}
-                  className="flex items-center gap-2"
+                <button
+                  onClick={() => {
+                    openCart();
+                    setMobileMenu(false);
+                  }}
+                  className="flex items-center gap-2 text-left"
                 >
                   <ShoppingBag size={19} />
                   Shopping Cart
-                </Link>
+                  {totalItems > 0 && (
+                    <span className="bg-black text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">
+                      {totalItems}
+                    </span>
+                  )}
+                </button>
 
                 <button
                   onClick={() => {

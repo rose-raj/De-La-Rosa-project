@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { X, Upload, ShoppingBag } from "lucide-react";
 
 import Navbar from "../components/Navbar";
@@ -7,6 +8,7 @@ import { useCart } from "../context/CartContext";
 
 function Customize() {
   const { addToCart } = useCart();
+  const navigate = useNavigate();
 
   // Product modal
   const [productModal, setProductModal] = useState(false);
@@ -87,7 +89,7 @@ function Customize() {
 
     addToCart(customizedProduct);
 
-    alert("Customized product added to cart!");
+    navigate("/checkout");
   };
 
   return (
