@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { X, Upload, ShoppingBag } from "lucide-react";
 
-import Navbar from "../components/Navbar";
+
 import Footer from "../components/Footer";
 import { useCart } from "../context/CartContext";
 
@@ -94,7 +94,7 @@ function Customize() {
 
   return (
     <>
-      <Navbar />
+      
 
       <main className="min-h-screen bg-gray-50 px-5 py-10 md:py-14">
 

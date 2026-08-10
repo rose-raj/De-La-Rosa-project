@@ -1,19 +1,26 @@
-import { X, Plus, Minus, Trash2, ShoppingBag } from "lucide-react";
+import { X, Plus, Minus, Trash2 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
+
 import { useCart } from "../context/CartContext";
 
 function CartDrawer({ open, onClose }) {
+  const navigate = useNavigate();
+
   const {
     cartItems,
     increaseQuantity,
     decreaseQuantity,
     removeFromCart,
+    clearCart,
   } = useCart();
 
-  const navigate = useNavigate();
+  if (!open) {
+    return null;
+  }
 
   const total = cartItems.reduce(
-    (sum, item) => sum + item.price * item.quantity,
+    (sum, item) =>
+      sum + item.price * item.quantity,
     0
   );
 
@@ -24,29 +31,25 @@ function CartDrawer({ open, onClose }) {
 
   return (
     <>
-      {/* Background Overlay */}
-      {open && (
-        <div
-          onClick={onClose}
-          className="fixed inset-0 bg-black/40 z-40"
-        />
-      )}
-
-      {/* Cart Drawer */}
+      {/* Background */}
       <div
-        className={`fixed top-0 right-0 h-screen w-full sm:w-[420px] bg-white z-50 shadow-2xl transition-transform duration-300 ${
-          open ? "translate-x-0" : "translate-x-full"
-        }`}
-      >
+        onClick={onClose}
+        className="fixed inset-0 bg-black/40 z-40"
+      />
+
+      {/* Side Panel */}
+      <div className="fixed top-0 right-0 h-full w-full sm:w-[420px] bg-white z-50 shadow-2xl flex flex-col">
+
         {/* Header */}
-        <div className="flex items-center justify-between p-6 border-b">
+        <div className="flex items-center justify-between px-6 py-5 border-b">
+
           <div>
             <h2 className="text-2xl font-bold">
-              Your Cart
+              Shopping Cart
             </h2>
 
-            <p className="text-sm text-gray-500">
-              {cartItems.length} product
+            <p className="text-sm text-gray-500 mt-1">
+              {cartItems.length} item
               {cartItems.length !== 1 ? "s" : ""}
             </p>
           </div>
@@ -55,75 +58,66 @@ function CartDrawer({ open, onClose }) {
             onClick={onClose}
             className="p-2 rounded-full hover:bg-gray-100"
           >
-            <X size={24} />
+            <X size={22} />
           </button>
+
         </div>
 
-        {/* Products */}
-        <div className="p-6 overflow-y-auto h-[65vh]">
-          {cartItems.length === 0 ? (
-            <div className="flex flex-col items-center justify-center h-full text-center">
-              <ShoppingBag
-                size={60}
-                strokeWidth={1}
-                className="text-gray-400"
-              />
+        {/* Cart Items */}
+        <div className="flex-1 overflow-y-auto px-6 py-5">
 
-              <h3 className="text-xl font-semibold mt-5">
+          {cartItems.length === 0 ? (
+            <div className="h-full flex flex-col items-center justify-center text-center">
+
+              <div className="text-5xl mb-5">
+                🛍️
+              </div>
+
+              <h3 className="text-xl font-semibold">
                 Your cart is empty
               </h3>
 
               <p className="text-gray-500 mt-2">
-                Discover something beautiful from De La Rosa.
+                Add something you love.
               </p>
 
               <button
-                onClick={onClose}
-                className="mt-6 bg-black text-white px-8 py-3 rounded-full"
+                onClick={() => {
+                  onClose();
+                  navigate("/shop");
+                }}
+                className="mt-6 bg-black text-white px-7 py-3 rounded-full"
               >
-                Continue Shopping
+                Start Shopping
               </button>
+
             </div>
           ) : (
             <div className="space-y-6">
-              {cartItems.map((item) => (
+
+              {cartItems.map((item, index) => (
+
                 <div
-                  key={`${item.id}-${item.selectedSize || ""}-${item.selectedColor || ""}`}
+                  key={`${item.id}-${item.selectedSize}-${item.selectedColor}-${index}`}
                   className="flex gap-4 border-b pb-5"
                 >
-                  {/* Product Image */}
+
+                  {/* Image */}
                   <img
                     src={item.image}
                     alt={item.name}
                     className="w-24 h-28 object-cover rounded-lg"
                   />
 
-                  {/* Product Info */}
+                  {/* Details */}
                   <div className="flex-1">
+
                     <div className="flex justify-between gap-3">
-                      <div>
-                        <h3 className="font-semibold">
-                          {item.name}
-                        </h3>
 
-                        <p className="text-sm text-gray-500">
-                          {item.category}
-                        </p>
+                      <h3 className="font-semibold">
+                        {item.name}
+                      </h3>
 
-                        {item.selectedSize && (
-                          <p className="text-sm text-gray-500 mt-1">
-                            Size: {item.selectedSize}
-                          </p>
-                        )}
-
-                        {item.selectedColor && (
-                          <p className="text-sm text-gray-500">
-                            Color: {item.selectedColor}
-                          </p>
-                        )}
-                      </div>
-
-                      {/* Remove */}
                       <button
                         onClick={() =>
                           removeFromCart(
@@ -133,19 +127,31 @@ function CartDrawer({ open, onClose }) {
                           )
                         }
                         className="text-gray-400 hover:text-red-500"
-                        aria-label="Remove product"
                       >
-                        <Trash2 size={18} />
+                        <Trash2 size={17} />
                       </button>
+
                     </div>
 
-                    {/* Price */}
+                    {item.selectedSize && (
+                      <p className="text-sm text-gray-500 mt-1">
+                        Size: {item.selectedSize}
+                      </p>
+                    )}
+
+                    {item.selectedColor && (
+                      <p className="text-sm text-gray-500">
+                        Color: {item.selectedColor}
+                      </p>
+                    )}
+
                     <p className="font-semibold mt-2">
                       ₹{item.price.toLocaleString("en-IN")}
                     </p>
 
                     {/* Quantity */}
-                    <div className="flex items-center gap-4 mt-4">
+                    <div className="flex items-center gap-4 mt-3">
+
                       <button
                         onClick={() =>
                           decreaseQuantity(
@@ -155,7 +161,6 @@ function CartDrawer({ open, onClose }) {
                           )
                         }
                         className="border rounded-full p-1 hover:bg-gray-100"
-                        aria-label="Decrease quantity"
                       >
                         <Minus size={15} />
                       </button>
@@ -173,41 +178,56 @@ function CartDrawer({ open, onClose }) {
                           )
                         }
                         className="border rounded-full p-1 hover:bg-gray-100"
-                        aria-label="Increase quantity"
                       >
                         <Plus size={15} />
                       </button>
+
                     </div>
+
                   </div>
+
                 </div>
+
               ))}
+
             </div>
           )}
+
         </div>
 
-        {/* Bottom */}
+        {/* Footer */}
         {cartItems.length > 0 && (
-          <div className="absolute bottom-0 left-0 right-0 bg-white border-t p-6">
-            <div className="flex justify-between text-lg font-semibold">
-              <span>Subtotal</span>
+          <div className="border-t px-6 py-5">
 
-              <span>
+            <div className="flex justify-between mb-4">
+
+              <span className="text-gray-500">
+                Total
+              </span>
+
+              <span className="text-xl font-bold">
                 ₹{total.toLocaleString("en-IN")}
               </span>
-            </div>
 
-            <p className="text-sm text-gray-500 mt-2">
-              Taxes and shipping calculated at checkout.
-            </p>
+            </div>
 
             <button
               onClick={handleCheckout}
-              className="w-full bg-black text-white py-4 rounded-full mt-5 hover:bg-gray-800 transition"
+              className="w-full bg-black text-white py-4 rounded-full font-semibold hover:bg-gray-800 transition"
             >
               Proceed to Checkout
             </button>
+
+            <button
+              onClick={clearCart}
+              className="w-full mt-3 text-sm text-gray-500 hover:text-black"
+            >
+              Clear Cart
+            </button>
+
           </div>
         )}
+
       </div>
     </>
   );

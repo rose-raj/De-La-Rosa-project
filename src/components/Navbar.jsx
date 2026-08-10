@@ -2,25 +2,61 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import {
   Search,
-  Heart,
   ShoppingBag,
   Package,
   Menu,
   X,
+  User,
+  LogOut,
 } from "lucide-react";
 
 import SearchModal from "./SearchModal";
+
 import { useCart } from "../context/CartContext";
+import { useAuth } from "../context/AuthContext";
 
 function Navbar() {
-  const [mobileMenu, setMobileMenu] = useState(false);
-  const [searchOpen, setSearchOpen] = useState(false);
-  const { totalItems, openCart } = useCart();
+  const [mobileMenu, setMobileMenu] =
+    useState(false);
+
+  const [searchOpen, setSearchOpen] =
+    useState(false);
+
+  const {
+    totalItems,
+    openCart,
+  } = useCart();
+
+  const {
+    user,
+    isLoggedIn,
+    logout,
+  } = useAuth();
+
+  const handleLogout = () => {
+    logout();
+    setMobileMenu(false);
+  };
 
   return (
     <>
-      <nav className="bg-white border-b">
-        <div className="max-w-7xl mx-auto px-5 py-5 flex items-center justify-between">
+      <nav className="sticky top-0 z-30 bg-white border-b">
+
+        <div className="max-w-7xl mx-auto px-5 h-20 flex items-center justify-between">
+
+          {/* Mobile Menu Button */}
+          <button
+            onClick={() =>
+              setMobileMenu(!mobileMenu)
+            }
+            className="md:hidden"
+          >
+            {mobileMenu ? (
+              <X size={24} />
+            ) : (
+              <Menu size={24} />
+            )}
+          </button>
 
           {/* Logo */}
           <Link
@@ -32,6 +68,7 @@ function Navbar() {
 
           {/* Desktop Navigation */}
           <ul className="hidden md:flex items-center gap-8 font-medium">
+
             <li>
               <Link
                 to="/"
@@ -50,7 +87,6 @@ function Navbar() {
               </Link>
             </li>
 
-            {/* Customize */}
             <li>
               <Link
                 to="/customize"
@@ -86,6 +122,7 @@ function Navbar() {
                 Kids
               </Link>
             </li>
+
           </ul>
 
           {/* Desktop Icons */}
@@ -93,41 +130,54 @@ function Navbar() {
 
             {/* Search */}
             <button
-              onClick={() => setSearchOpen(true)}
+              onClick={() =>
+                setSearchOpen(true)
+              }
               className="hover:text-gray-500 transition"
               aria-label="Search"
             >
               <Search size={21} />
             </button>
 
-            {/* Wishlist */}
+            {/* Account */}
             <Link
-              to="/wishlist"
+              to={
+                isLoggedIn
+                  ? "/account"
+                  : "/login"
+              }
               className="hover:text-gray-500 transition"
-              aria-label="Wishlist"
+              aria-label="My Account"
+              title={
+                isLoggedIn
+                  ? user?.name
+                  : "Login"
+              }
             >
-              <Heart size={21} />
+              <User size={21} />
             </Link>
 
             {/* Orders */}
-            <Link
-              to="/orders"
-              className="hover:text-gray-500 transition"
-              aria-label="Orders"
-            >
-              <Package size={21} />
-            </Link>
+            {isLoggedIn && (
+              <Link
+                to="/orders"
+                className="hover:text-gray-500 transition"
+                aria-label="Orders"
+              >
+                <Package size={21} />
+              </Link>
+            )}
 
             {/* Cart */}
             <button
               onClick={openCart}
               className="relative hover:text-gray-500 transition"
-              aria-label="Cart"
+              aria-label="Shopping Cart"
             >
               <ShoppingBag size={21} />
 
               {totalItems > 0 && (
-                <span className="absolute -top-2 -right-2 bg-black text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">
+                <span className="absolute -top-2 -right-2 bg-black text-white text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center">
                   {totalItems}
                 </span>
               )}
@@ -135,105 +185,113 @@ function Navbar() {
 
           </div>
 
-          {/* Mobile Menu Button */}
-          <button
-            onClick={() => setMobileMenu(!mobileMenu)}
-            className="md:hidden p-2"
-            aria-label="Toggle menu"
-          >
-            {mobileMenu ? (
-              <X size={25} />
-            ) : (
-              <Menu size={25} />
-            )}
-          </button>
         </div>
 
         {/* Mobile Menu */}
         {mobileMenu && (
           <div className="md:hidden border-t bg-white px-5 py-6">
+
             <div className="flex flex-col gap-5 font-medium">
 
               <Link
                 to="/"
-                onClick={() => setMobileMenu(false)}
+                onClick={() =>
+                  setMobileMenu(false)
+                }
               >
                 Home
               </Link>
 
               <Link
                 to="/shop"
-                onClick={() => setMobileMenu(false)}
+                onClick={() =>
+                  setMobileMenu(false)
+                }
               >
                 Shop
               </Link>
 
-              {/* Customize */}
               <Link
                 to="/customize"
-                onClick={() => setMobileMenu(false)}
+                onClick={() =>
+                  setMobileMenu(false)
+                }
               >
                 Customize
               </Link>
 
               <Link
                 to="/shop?category=Women"
-                onClick={() => setMobileMenu(false)}
+                onClick={() =>
+                  setMobileMenu(false)
+                }
               >
                 Women
               </Link>
 
               <Link
                 to="/shop?category=Men"
-                onClick={() => setMobileMenu(false)}
+                onClick={() =>
+                  setMobileMenu(false)
+                }
               >
                 Men
               </Link>
 
               <Link
                 to="/shop?category=Kids"
-                onClick={() => setMobileMenu(false)}
+                onClick={() =>
+                  setMobileMenu(false)
+                }
               >
                 Kids
               </Link>
 
-              {/* Mobile Icons */}
+              {/* Mobile Account */}
               <div className="border-t pt-5 flex flex-col gap-4">
 
                 <Link
-                  to="/wishlist"
-                  onClick={() => setMobileMenu(false)}
+                  to={
+                    isLoggedIn
+                      ? "/account"
+                      : "/login"
+                  }
+                  onClick={() =>
+                    setMobileMenu(false)
+                  }
                   className="flex items-center gap-2"
                 >
-                  <Heart size={19} />
-                  Wishlist
+                  <User size={19} />
+
+                  {isLoggedIn
+                    ? "My Account"
+                    : "Login"}
                 </Link>
 
-                <Link
-                  to="/orders"
-                  onClick={() => setMobileMenu(false)}
-                  className="flex items-center gap-2"
-                >
-                  <Package size={19} />
-                  Orders
-                </Link>
+                {isLoggedIn && (
+                  <>
+                    <Link
+                      to="/orders"
+                      onClick={() =>
+                        setMobileMenu(false)
+                      }
+                      className="flex items-center gap-2"
+                    >
+                      <Package size={19} />
+                      Orders
+                    </Link>
 
-                <button
-                  onClick={() => {
-                    openCart();
-                    setMobileMenu(false);
-                  }}
-                  className="flex items-center gap-2 text-left"
-                >
-                  <ShoppingBag size={19} />
-                  Shopping Cart
-                  {totalItems > 0 && (
-                    <span className="bg-black text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">
-                      {totalItems}
-                    </span>
-                  )}
-                </button>
+                    <button
+                      onClick={handleLogout}
+                      className="flex items-center gap-2 text-left"
+                    >
+                      <LogOut size={19} />
+                      Logout
+                    </button>
+                  </>
+                )}
 
+                {/* Search */}
                 <button
                   onClick={() => {
                     setSearchOpen(true);
@@ -245,16 +303,38 @@ function Navbar() {
                   Search
                 </button>
 
+                {/* Cart */}
+                <button
+                  onClick={() => {
+                    openCart();
+                    setMobileMenu(false);
+                  }}
+                  className="flex items-center gap-2 text-left"
+                >
+                  <ShoppingBag size={19} />
+                  Shopping Cart
+
+                  {totalItems > 0 && (
+                    <span className="bg-black text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">
+                      {totalItems}
+                    </span>
+                  )}
+                </button>
+
               </div>
+
             </div>
+
           </div>
         )}
+
       </nav>
 
-      {/* Search Modal */}
       <SearchModal
         open={searchOpen}
-        onClose={() => setSearchOpen(false)}
+        onClose={() =>
+          setSearchOpen(false)
+        }
       />
     </>
   );

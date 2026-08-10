@@ -6,9 +6,17 @@ export function CartProvider({ children }) {
   const [cartItems, setCartItems] = useState([]);
   const [isCartOpen, setIsCartOpen] = useState(false);
 
-  const openCart = () => setIsCartOpen(true);
-  const closeCart = () => setIsCartOpen(false);
+  // Open cart
+  const openCart = () => {
+    setIsCartOpen(true);
+  };
 
+  // Close cart
+  const closeCart = () => {
+    setIsCartOpen(false);
+  };
+
+  // Add product to cart
   const addToCart = (product) => {
     setCartItems((prevItems) => {
       const existingItem = prevItems.find(
@@ -25,7 +33,8 @@ export function CartProvider({ children }) {
           item.selectedColor === product.selectedColor
             ? {
                 ...item,
-                quantity: item.quantity + 1,
+                quantity:
+                  item.quantity + (product.quantity || 1),
               }
             : item
         );
@@ -35,13 +44,21 @@ export function CartProvider({ children }) {
         ...prevItems,
         {
           ...product,
-          quantity: 1,
+          quantity: product.quantity || 1,
         },
       ];
     });
+
+    // Open side cart after adding
+    setIsCartOpen(true);
   };
 
-  const increaseQuantity = (id, selectedSize, selectedColor) => {
+  // Increase quantity
+  const increaseQuantity = (
+    id,
+    selectedSize,
+    selectedColor
+  ) => {
     setCartItems((prevItems) =>
       prevItems.map((item) =>
         item.id === id &&
@@ -56,7 +73,12 @@ export function CartProvider({ children }) {
     );
   };
 
-  const decreaseQuantity = (id, selectedSize, selectedColor) => {
+  // Decrease quantity
+  const decreaseQuantity = (
+    id,
+    selectedSize,
+    selectedColor
+  ) => {
     setCartItems((prevItems) =>
       prevItems
         .map((item) =>
@@ -73,7 +95,12 @@ export function CartProvider({ children }) {
     );
   };
 
-  const removeFromCart = (id, selectedSize, selectedColor) => {
+  // Remove item
+  const removeFromCart = (
+    id,
+    selectedSize,
+    selectedColor
+  ) => {
     setCartItems((prevItems) =>
       prevItems.filter(
         (item) =>
@@ -86,6 +113,12 @@ export function CartProvider({ children }) {
     );
   };
 
+  // Clear cart
+  const clearCart = () => {
+    setCartItems([]);
+  };
+
+  // Total items
   const totalItems = cartItems.reduce(
     (total, item) => total + item.quantity,
     0
@@ -99,6 +132,7 @@ export function CartProvider({ children }) {
         increaseQuantity,
         decreaseQuantity,
         removeFromCart,
+        clearCart,
         totalItems,
         isCartOpen,
         openCart,

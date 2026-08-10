@@ -1,4 +1,4 @@
-import Navbar from "../components/Navbar";
+
 import Hero from "../components/Hero";
 import FeaturedCollection from "../components/FeaturedCollections";
 import CustomizeSection from "../pages/Customize";
@@ -11,7 +11,7 @@ import Footer from "../components/Footer";
 function Home() {
   return (
     <>
-      <Navbar />
+      
       <Hero />
       <div id="featured">
   <FeaturedCollection />

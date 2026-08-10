@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { SlidersHorizontal, X } from "lucide-react";
 
-import Navbar from "../components/Navbar";
+
 import Footer from "../components/Footer";
 import ProductCard from "../components/ProductCard";
 import products from "../data/products";
@@ -63,7 +63,7 @@ function Shop() {
 
   return (
     <>
-      <Navbar />
+      
 
       <main className="max-w-7xl mx-auto px-5 py-12">
 

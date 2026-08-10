@@ -1,7 +1,6 @@
 import { Link } from "react-router-dom";
-import { Package, ShoppingBag } from "lucide-react";
+import { Package } from "lucide-react";
 
-import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 
 function Orders() {
@@ -11,8 +10,6 @@ function Orders() {
 
   return (
     <>
-      <Navbar />
-
       <main className="max-w-6xl mx-auto px-5 py-12">
 
         <div>
@@ -33,10 +30,7 @@ function Orders() {
           <div className="min-h-[45vh] flex flex-col items-center justify-center text-center">
 
             <div className="bg-gray-100 p-5 rounded-full">
-              <Package
-                size={50}
-                strokeWidth={1.5}
-              />
+              <Package size={50} strokeWidth={1.5} />
             </div>
 
             <h2 className="text-2xl font-bold mt-6">
@@ -64,7 +58,6 @@ function Orders() {
                 className="border rounded-2xl p-6"
               >
 
-                {/* Order Header */}
                 <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 border-b pb-5">
 
                   <div>
@@ -95,7 +88,6 @@ function Orders() {
 
                 </div>
 
-                {/* Products */}
                 <div className="mt-6 space-y-5">
 
                   {order.items.map((item, index) => (
@@ -133,8 +125,7 @@ function Orders() {
                         </p>
 
                         <p className="font-semibold mt-1">
-                          ₹
-                          {(
+                          ₹{(
                             item.price * item.quantity
                           ).toLocaleString("en-IN")}
                         </p>
@@ -146,7 +137,6 @@ function Orders() {
 
                 </div>
 
-                {/* Order Footer */}
                 <div className="border-t mt-6 pt-5">
 
                   <div className="flex flex-col md:flex-row md:justify-between gap-3">
